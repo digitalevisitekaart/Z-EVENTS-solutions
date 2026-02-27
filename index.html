@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Z-EVENTS</title>
+
+<style>
+:root{
+  --red:#d3070a;
+  --text:#e5e7eb;
+  --muted:#a8b0bf;
+  --panel: rgba(12,12,13,.92);
+  --panelBorder: rgba(255,255,255,.20);
+}
+
+body{
+  margin:0;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0b0f17;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto;
+  color:var(--text);
+  padding:22px;
+}
+
+.wrap{ width:min(420px, 100%); }
+
+.card{
+  position:relative;
+  border-radius:26px;
+  overflow:hidden;
+  padding:18px 18px 260px;
+  background:
+    linear-gradient(rgba(7,7,8,.90), rgba(12,12,13,.94)),
+    url("background.png");
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 18px 45px rgba(0,0,0,.55);
+}
+
+/* Avatar */
+.profile{ display:flex; justify-content:center; padding:18px 0 6px; }
+
+.avatar-wrap{
+  position:relative;
+  width:170px;
+  height:170px;
+  border-radius:999px;
+  isolation:isolate;
+}
+
+.avatar-glow{
+  position:absolute;
+  inset:-10px;
+  border-radius:999px;
+  z-index:-1;
+  background:
+    radial-gradient(circle,
+      rgba(211,7,10,.18) 0%,
+      rgba(211,7,10,.10) 40%,
+      rgba(211,7,10,.04) 60%,
+      transparent 75%
+    );
+  filter: blur(6px);
+  opacity:.55;
+  animation: glowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes glowPulse{
+  0%{transform:scale(1);opacity:.45;}
+  50%{transform:scale(1.03);opacity:.65;}
+  100%{transform:scale(1);opacity:.45;}
+}
+
+.avatar{
+  width:170px;height:170px;border-radius:999px;overflow:hidden;
+  z-index:1;position:relative;
+  box-shadow:0 14px 30px rgba(0,0,0,.55);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;}
+
+/* Text */
+.name{text-align:center;margin-top:10px;color:var(--red);font-weight:900;font-size:22px;}
+.role{text-align:center;margin-top:6px;font-weight:850;}
+.tagline{text-align:center;margin-top:2px;color:var(--muted);font-size:13px;}
+
+/* Tiles */
+.tiles{margin:18px auto 0;max-width:360px;display:flex;flex-direction:column;gap:12px;}
+.tile{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--panelBorder);text-decoration:none;
+}
+.tile-ico{width:38px;height:38px;display:flex;align-items:center;justify-content:center;}
+.tile-ico img{width:18px;}
+.tile-title{font-weight:900;color:var(--red);font-size:13px;}
+.tile-value,.tile-sub{font-weight:800;font-size:13.5px;color:#f3f4f6;}
+.tile-sub{color:#d7dbe3;}
+
+/* CTA Buttons naast elkaar */
+.actions{
+  margin:14px auto 0;
+  max-width:360px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.action-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:14px;
+  background: var(--panel);
+  border:1px solid var(--panelBorder);
+  color:var(--red);
+  font-weight:900;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.action-btn img{
+  width:20px; /* standaard iets groter */
+}
+
+/* Facebook groter */
+.action-btn.fb img{
+  width:26px;
+  height:26px;
+}
+
+/* Contact knop */
+.save-wrap{
+  position:absolute;
+  left:48px;
+  right:48px;
+  bottom:150px;
+}
+
+.btn{
+  width:100%;
+  padding:14px 18px;
+  border-radius:14px;
+  background: var(--panel);
+  border:1px solid rgba(211,7,10,.6);
+  color:#fff;
+  font-weight:900;
+  cursor:pointer;
+  font-size:13.5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.btn img{
+  width:34px; /* groter contact icoon */
+  height:34px;
+}
+
+/* Waves */
+.sea{
+  position:absolute;left:0;right:0;bottom:-10px;height:240px;overflow:hidden;
+}
+.wave-img{
+  position:absolute;left:50%;width:140%;
+  transform:translate3d(-50%,0,0);
+}
+
+@keyframes bob{
+  0%{transform:translate3d(-50%,0,0);}
+  50%{transform:translate3d(-50%,-10px,0);}
+  100%{transform:translate3d(-50%,0,0);}
+}
+.w1{bottom:6px;animation:bob 6s infinite ease-in-out;}
+.w2{bottom:-6px;animation:bob 5s infinite ease-in-out;}
+.w3{bottom:-20px;animation:bob 4s infinite ease-in-out;}
+.w4{bottom:-36px;animation:bob 3s infinite ease-in-out;}
+.w5{bottom:-54px;animation:bob 2.5s infinite ease-in-out;}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="card">
+
+<div class="profile">
+<div class="avatar-wrap">
+<div class="avatar-glow"></div>
+<div class="avatar">
+<img src="profielfoto.png">
+</div>
+</div>
+</div>
+
+<div class="name">Yens Zoldermans</div>
+<div class="role">Bestuurder</div>
+<div class="tagline">Z-EVENTS solutions</div>
+
+<div class="tiles">
+<a class="tile" href="tel:0473610552">
+<span class="tile-ico"><img src="telefoon.png"></span>
+<span>
+<span class="tile-title">Bel nu</span><br>
+<span class="tile-value">0473/61.05.52</span>
+</span>
+</a>
+
+<a class="tile" href="mailto:info@z-eventssolutions.be">
+<span class="tile-ico"><img src="mail.png"></span>
+<span>
+<span class="tile-title">Stuur een mail</span><br>
+<span class="tile-sub">info@z-eventssolutions.be</span>
+</span>
+</a>
+
+<a class="tile" href="https://www.z-eventssolutions.be" target="_blank">
+<span class="tile-ico"><img src="website.png"></span>
+<span>
+<span class="tile-title">Website</span><br>
+<span class="tile-sub">www.z-eventssolutions.be</span>
+</span>
+</a>
+</div>
+
+<div class="actions">
+<a class="action-btn"
+href="https://www.z-eventssolutions.be/catalogus"
+target="_blank">
+<img src="catalogus.png">
+Bekijk ons aanbod
+</a>
+
+<a class="action-btn fb"
+href="https://www.facebook.com/profile.php?id=61558213529407"
+target="_blank">
+<img src="facebook.png">
+</a>
+</div>
+
+<div class="save-wrap">
+<button class="btn">
+<img src="contact.png">
+contact opslaan
+</button>
+</div>
+
+<div class="sea">
+<img class="wave-img w1" src="golf5.png">
+<img class="wave-img w2" src="golf4.png">
+<img class="wave-img w3" src="golf3.png">
+<img class="wave-img w4" src="golf2.png">
+<img class="wave-img w5" src="golf1.png">
+</div>
+
+</div>
+</div>
+</body>
+</html>
